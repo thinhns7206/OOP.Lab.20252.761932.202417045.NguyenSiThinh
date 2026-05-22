@@ -1,0 +1,42 @@
+1. Which classes are aggregates of other classes?
+Cart: Tập hợp chứa danh sách các đối tượng Media.
+
+Store: Tập hợp chứa danh sách các đối tượng Media.
+
+CompactDisc: Tập hợp chứa danh sách các đối tượng Track.
+
+2. Checking all constructors of whole classes if they initialize for their parts?
+Cần đảm bảo tất cả các danh sách thành phần (ArrayList) đã được cấp phát bộ nhớ (ví dụ: new ArrayList<>()).
+
+Khởi tạo bộ nhớ này có thể được thực hiện ngay tại thời điểm khai báo thuộc tính, hoặc được đặt bên trong hàm khởi tạo (constructor) của lớp tổng thể.
+
+Việc này là bắt buộc để tránh lỗi NullPointerException khi người dùng gọi các phương thức thêm (add) hoặc xóa (remove) phần tử sau này.
+
+3. If the passing object is not an instance of Media, what happens?
+Xảy ra lỗi: Nếu ép kiểu (cast) đối tượng đó sang kiểu Media một cách trực tiếp, chương trình sẽ bị treo và ném ra ngoại lệ ClassCastException tại thời điểm chạy (runtime).
+
+Hướng xử lý: Bên trong phương thức equals(), bạn luôn phải sử dụng toán tử instanceof để kiểm tra kiểu của đối tượng được truyền vào. Nếu không khớp, phương thức nên trả về false ngay lập tức.
+
+4. What class should implement the Comparable interface?
+Lớp Media là lớp cần thực thi (implement) giao diện Comparable<Media>, vì đây là lớp cha đại diện cho toàn bộ các phần tử đang được lưu trong danh sách giỏ hàng.
+
+5.In those classes, how should you implement the compareTo () method be to reflect the ordering that we want?
+Ghi đè (override) phương thức compareTo(Media other) trong lớp Media.
+
+Viết logic so sánh tuần tự: Đầu tiên, gọi this.getTitle().compareTo(other.getTitle()) để sắp xếp theo bảng chữ cái.
+
+Dùng lệnh điều kiện if để xử lý tiếp: Nếu kết quả so sánh tiêu đề bằng 0 (trùng nhau), tiếp tục thực hiện các phép trừ hoặc dùng lớp bọc Float.compare() để sắp xếp theo chi phí (cost).
+
+6. Can we have two ordering rules of the item (by title then cost and by cost then title) if we use this Comparable interface approach?
+Không.
+
+Giao diện Comparable sinh ra chỉ để định nghĩa một "quy tắc sắp xếp tự nhiên" duy nhất cho mỗi lớp.
+
+Để hỗ trợ nhiều cách sắp xếp linh hoạt có thể chọn lựa, bắt buộc phải đổi sang thiết kế sử dụng giao diện Comparator.
+
+7. How would you modify your code to allow this?
+Cách làm: Ghi đè (override) lại phương thức compareTo() ngay bên trong lớp con DigitalVideoDisc.
+
+Logic bên trong: Triển khai luồng điều kiện kiểm tra lần lượt: so sánh tiêu đề (title) -> nếu bằng nhau, so sánh độ dài (length) giảm dần -> nếu bằng nhau, so sánh chi phí (cost).
+
+Cơ chế hoạt động: Nhờ tính đa hình (polymorphism), khi máy ảo Java duyệt qua một DVD trong danh sách, nó sẽ ưu tiên thực thi phương thức compareTo() đã được tùy biến riêng của DVD đó thay vì phương thức mặc định của lớp cha Media.
