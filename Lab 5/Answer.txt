@@ -1,0 +1,82 @@
+Mục 1.3: So sánh thành phần giữa Swing và AWT
+Vùng chứa cấp cao nhất (Top-level containers):
+
+AWT (Frame): Cho phép thêm (add) trực tiếp các thành phần giao diện vào Frame.
+
+Swing (JFrame): Không cho phép thêm trực tiếp. Các thành phần bắt buộc phải được thêm vào một vùng chứa nội dung trung gian gọi là content-pane (truy xuất qua phương thức getContentPane()).
+
+Quy ước đặt tên và Tính chất (Component Class Names):
+
+AWT (ví dụ: Button, Label): Là các thành phần "nặng" (heavyweight) do phụ thuộc hoàn toàn vào cơ chế hiển thị của hệ điều hành gốc.
+
+Swing (ví dụ: JButton, JLabel): Đều có tiền tố J. Là các thành phần "nhẹ" (lightweight), được vẽ hoàn toàn bằng mã Java, đảm bảo giao diện đồng nhất trên mọi hệ điều hành.
+
+Mục 2.2.3: Logic xử lý nút "C" và "DEL" trong NumberGrid
+Nút C (Clear):
+
+Chức năng: Làm sạch hoàn toàn màn hình hiển thị.
+
+Logic: Đưa ô nhập liệu tfDisplay về trạng thái rỗng bằng lệnh tfDisplay.setText("").
+
+Nút DEL (Delete):
+
+Chức năng: Xóa ký tự ngoài cùng bên phải của chuỗi hiện tại.
+
+Logic: Kiểm tra điều kiện chuỗi hiển thị không bị rỗng (length > 0). Sau đó, sử dụng hàm substring để cắt bỏ ký tự cuối cùng, giúp ngăn chặn lỗi StringIndexOutOfBoundsException.
+
+Mục 4: Cơ chế hoạt động của ứng dụng Painter (JavaFX)
+Cơ chế tạo nét vẽ liên tục (Mouse Dragged):
+
+Khi người dùng rê chuột, sự kiện drawingAreaMouseDragged liên tục được kích hoạt. Tại mỗi tọa độ chuột, một đối tượng Circle (bán kính = 4) được tạo và thêm vào Scene Graph của Pane. Tần suất vẽ cực nhanh khiến các hình tròn nằm sát lên nhau, tạo thành một nét vẽ liền mạch.
+
+Logic tương tác giữa Bút vẽ (Pen) và Cục tẩy (Eraser):
+
+Sử dụng RadioButton và đưa vào cùng một ToggleGroup để đảm bảo nguyên tắc loại trừ: chỉ một công cụ được kích hoạt tại một thời điểm.
+
+Cơ chế của Cục tẩy (Eraser):
+
+Không xóa bỏ đối tượng khỏi Scene Graph.
+
+Thay vào đó, hệ thống đổi màu tô (Fill Color) thành màu nền (Color.WHITE). Thao tác "xóa" thực chất là vẽ các hình tròn trắng đè lên và che khuất các nét đen cũ.
+
+Logic dọn bảng vẽ (Nút Clear):
+
+Sử dụng lệnh drawingAreaPane.getChildren().clear() để quét sạch toàn bộ danh sách đối tượng con khỏi cây phân cấp đồ họa, đưa bảng vẽ về trạng thái trống.
+
+Mục 12: Cơ chế xử lý ngoại lệ (Exception) trong hệ thống AIMS
+Mục đích: Tránh tình trạng chương trình bị đóng băng hoặc ngắt đột ngột (crash) khi phát sinh lỗi thực thi (runtime).
+
+Phương pháp: Ứng dụng các khối lệnh try-catch kết hợp throw để kiểm soát các tình huống bất thường (nhập sai dữ liệu, thao tác vượt giới hạn thiết kế).
+
+Hiển thị: Các ngoại lệ được bắt (catch) sẽ được chuyển đổi thành thông báo lỗi rõ ràng, hiển thị trực tiếp cho người dùng.
+
+Mục 13: Lớp ngoại lệ tự định nghĩa PlayerException trong AIMS
+Chức năng: Quản lý các tình huống phát media không hợp lệ.
+
+Cơ chế hoạt động:
+
+Phương thức play() sẽ ném ra (throw) PlayerException nếu thời lượng media <= 0.
+
+Giao diện Playable yêu cầu khai báo throws PlayerException.
+
+Trong quá trình duyệt Track, lớp CompactDisc chịu trách nhiệm xử lý (catch) hoặc tiếp tục ném ngoại lệ này.
+
+Mục tiêu: Đảm bảo hệ thống chỉ phát các nội dung media đáp ứng đủ điều kiện hợp lệ.
+
+Mục 15: Phương thức equals() trong lớp Media
+Tiêu chí: Hai đối tượng Media được xác định là bằng nhau nếu chúng có cùng thuộc tính title.
+
+Quy trình ghi đè (Override): Để đảm bảo an toàn, cần tuần tự thực hiện:
+
+Kiểm tra tham số truyền vào có null không.
+
+Kiểm tra đối tượng có cùng kiểu tham chiếu (instanceof) với lớp Media không.
+
+Tiến hành so sánh giá trị chuỗi title.
+
+Mục 17: Cây phân cấp ngoại lệ trong AIMS Project
+Cấu trúc: Mọi ngoại lệ tự định nghĩa đều phải kế thừa từ lớp Exception mặc định của Java.
+
+Phân cấp: Xây dựng hệ thống phân tầng để quản lý lỗi (ví dụ: PlayerException kế thừa từ MediaException, MediaException kế thừa từ Exception).
+
+Lợi ích: Hỗ trợ hệ thống dễ dàng mở rộng, kiến trúc xử lý lỗi mang tính mô-đun cao, cho phép bắt và xử lý lỗi chuyên biệt theo từng nhóm nghiệp vụ.
